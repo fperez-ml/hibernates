@@ -1,0 +1,37 @@
+
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: hibernate_mariadb
+    restart: unless-stopped
+    networks:
+      - net
+    environment:
+      MARIADB_ROOT_PASSWORD: notSecureChangeMe
+      MARIADB_DATABASE: hibernatebasico_db
+      MARIADB_USER: hibernatebasico_db
+      MARIADB_PASSWORD: hibernatebasico_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    networks:
+      - net
+    ports:
+      - 8080:80
+    environment:
+      PMA_HOST: mariadb
+      PMA_USER: root
+      PMA_PASSWORD: notSecureChangeMe
+
+
+volumes:
+  mariadb_data:
+
+networks:
+  net:
+    driver: bridge
